@@ -20,6 +20,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Set up Rust
+        uses: moonrepo/setup-rust@v1
+
       - name: Batch changes
         uses: miniscruff/changie-action@v3
         with:
