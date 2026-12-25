@@ -22,6 +22,10 @@ jobs:
 
       - name: Set up Rust
         uses: moonrepo/setup-rust@v1
+        with:
+          bins: cargo-edit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Batch changes
         uses: miniscruff/changie-action@v3
@@ -38,11 +42,6 @@ jobs:
         with:
           version: latest
           args: latest --remove-prefix
-
-      - name: Install cargo-edit
-        uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-edit
 
       - name: Set the version in Cargo.toml
         run: cargo set-version ${{ steps.version.outputs.output }}
